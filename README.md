@@ -36,6 +36,4 @@ This project was built to automate the manual calculations (Cpk, Pareto, SPC) re
 
 Configuration and seed data are located in `js/data.js`. Modify the `SEED_DEFECTS`, `SEED_ACTIONS`, and `MEASUREMENTS` arrays to match your specific process.
 
-## License
 
-MIT
