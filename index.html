@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMAIC Process Improvement Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+  <div class="app" id="root">
+
+    <header class="header">
+      <div class="sigma-badge">6σ</div>
+      <div class="header-text">
+        <h1>Process Improvement Dashboard</h1>
+        <p>DMAIC Tracker — Lean Six Sigma Green Belt Project</p>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true"  onclick="switchTab('overview')">Overview</button>
+      <button class="tab"         role="tab" aria-selected="false" onclick="switchTab('defects')">Defect log</button>
+      <button class="tab"         role="tab" aria-selected="false" onclick="switchTab('pareto')">Pareto</button>
+      <button class="tab"         role="tab" aria-selected="false" onclick="switchTab('control')">Control chart</button>
+      <button class="tab"         role="tab" aria-selected="false" onclick="switchTab('actions')">Actions</button>
+    </nav>
+
+    <!-- OVERVIEW -->
+    <section class="tab-content active" id="tab-overview" role="tabpanel">
+      <div class="metrics" id="kpi-grid"></div>
+      <div class="grid2">
+        <div class="card">
+          <h2 class="sec-title">DMAIC phase progress</h2>
+          <div id="phase-bars"></div>
+        </div>
+        <div class="card">
+          <h2 class="sec-title">Process capability (Cpk)</h2>
+          <div class="cpk-gauge" id="cpk-gauge"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="sec-title">Defects by week</h2>
+        <div class="chart-wrap" style="height:180px">
+          <canvas id="weekChart" role="img" aria-label="Bar chart of defects logged per week">Weekly defect counts.</canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEFECT LOG -->
+    <section class="tab-content" id="tab-defects" role="tabpanel">
+      <div class="toolbar">
+        <input type="text" placeholder="Search defects…" id="def-search" oninput="renderDefects()" aria-label="Search defects" />
+        <button class="add-btn" onclick="openModal('defect')">+ Log defect</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Category</th><th>Description</th>
+              <th>Process step</th><th>Severity</th><th>Date</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="defects-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PARETO -->
+    <section class="tab-content" id="tab-pareto" role="tabpanel">
+      <div class="card" style="margin-bottom:1rem">
+        <h2 class="sec-title">Defect frequency by category</h2>
+        <div class="chart-wrap" style="height:260px">
+          <canvas id="paretoChart" role="img" aria-label="Pareto chart of defect categories">Pareto analysis.</canvas>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="sec-title">Vital few — top contributors</h2>
+        <div id="vital-few"></div>
+      </div>
+    </section>
+
+    <!-- CONTROL CHART -->
+    <section class="tab-content" id="tab-control" role="tabpanel">
+      <div class="card" style="margin-bottom:1rem">
+        <h2 class="sec-title">X̄ control chart — process measurements</h2>
+        <div class="chart-wrap" style="height:240px">
+          <canvas id="controlChart" role="img" aria-label="X-bar control chart with UCL, mean, and LCL">SPC control chart.</canvas>
+        </div>
+      </div>
+      <div class="metrics" style="grid-template-columns:repeat(3,1fr)">
+        <div class="mc"><div class="mc-label">Mean (X̄)</div><div class="mc-val" id="ctrl-mean">—</div></div>
+        <div class="mc"><div class="mc-label">UCL</div><div class="mc-val danger" id="ctrl-ucl">—</div></div>
+        <div class="mc"><div class="mc-label">LCL</div><div class="mc-val info" id="ctrl-lcl">—</div></div>
+      </div>
+    </section>
+
+    <!-- ACTIONS -->
+    <section class="tab-content" id="tab-actions" role="tabpanel">
+      <div class="toolbar">
+        <select id="phase-filter" onchange="renderActions()" aria-label="Filter by phase">
+          <option value="">All phases</option>
+          <option>Define</option><option>Measure</option>
+          <option>Analyze</option><option>Improve</option><option>Control</option>
+        </select>
+        <button class="add-btn" onclick="openModal('action')">+ Add action</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Phase</th><th>Action</th><th>Owner</th><th>Due</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="actions-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MODAL -->
+    <div id="modal-root" role="dialog" aria-modal="true" aria-label="Form dialog"></div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
